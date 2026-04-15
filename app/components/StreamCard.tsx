@@ -10,6 +10,7 @@ type StreamCardProps = {
 export default function StreamCard({ stream, onChange }: StreamCardProps) {
   const revenue = calcRevenue(stream);
   const labels = UNIT_LABELS[stream.unit];
+  const quantityLabel = stream.quantityLabel ?? labels.quantity;
 
   function handleChange(field: "price" | "quantity", raw: string) {
     const val = parseFloat(raw);
@@ -38,7 +39,7 @@ export default function StreamCard({ stream, onChange }: StreamCardProps) {
         </label>
 
         <label className="flex flex-col gap-1">
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">{labels.quantity}</span>
+          <span className="text-xs text-zinc-500 dark:text-zinc-400">{quantityLabel}</span>
           <input
             type="number"
             min={0}

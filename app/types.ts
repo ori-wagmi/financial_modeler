@@ -4,6 +4,7 @@ export type RevenueStream = {
   price: number;
   unit: "monthly" | "daily" | "hourly";
   quantity: number;
+  quantityLabel?: string;
 };
 
 export type AppState = {
@@ -25,6 +26,14 @@ export const DEFAULT_STREAMS: RevenueStream[] = [
     price: 25,
     unit: "daily",
     quantity: 40,
+  },
+  {
+    id: "offices",
+    name: "Offices",
+    price: 500,
+    unit: "monthly",
+    quantity: 3,
+    quantityLabel: "Offices",
   },
   {
     id: "membership-monthly",
